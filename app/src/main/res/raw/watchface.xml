@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WatchFace width="450" height="450" clipShape="CIRCLE">
+    <Metadata key="CLOCK_TYPE" value="DIGITAL" />
+    <Metadata key="STEP_GOAL" value="10000" />
+
+    <Scene backgroundColor="#FF000000">
+        <!-- 1. 右侧黑白淡紫几何条纹背景 -->
+        <Group name="BackgroundStripes" x="0" y="0" width="450" height="450">
+            <PartDraw x="218" y="0" width="38" height="450">
+                <Rectangle x="0" y="0" width="38" height="450">
+                    <Fill color="#FFF3EFE6" />
+                </Rectangle>
+            </PartDraw>
+            <PartDraw x="256" y="0" width="44" height="450">
+                <Rectangle x="0" y="0" width="44" height="450">
+                    <Fill color="#FFDCD4E8" />
+                </Rectangle>
+            </PartDraw>
+            <PartDraw x="300" y="0" width="16" height="450">
+                <Rectangle x="0" y="0" width="16" height="450">
+                    <Fill color="#FF000000" />
+                </Rectangle>
+            </PartDraw>
+            <PartDraw x="316" y="0" width="36" height="450">
+                <Rectangle x="0" y="0" width="36" height="450">
+                    <Fill color="#FFDCD4E8" />
+                </Rectangle>
+            </PartDraw>
+        </Group>
+
+        <!-- 2. 左上角：天气温度 -->
+        <Group name="WeatherGroup" x="115" y="48" width="70" height="60">
+            <Transform target="angle" value="-18" />
+            <PartText x="0" y="0" width="70" height="34">
+                <Text align="CENTER">
+                    <Font family="SYNC_TO_DEVICE" size="24" weight="BOLD" color="#FFF3EFE6">
+                        <Template>%s°<Parameter expression="[WEATHER.TEMPERATURE]" /></Template>
+                    </Font>
+                </Text>
+            </PartText>
+        </Group>
+
+        <!-- 3. 底部：心率数值 -->
+        <Group name="HeartRateGroup" x="145" y="365" width="80" height="55">
+            <PartText x="0" y="0" width="80" height="24">
+                <Text align="CENTER">
+                    <Font family="SYNC_TO_DEVICE" size="20" color="#FFF3EFE6">♥</Font>
+                </Text>
+            </PartText>
+            <PartText x="0" y="22" width="80" height="32">
+                <Text align="CENTER">
+                    <Font family="SYNC_TO_DEVICE" size="26" weight="BOLD" color="#FFF3EFE6">
+                        <Template>%d<Parameter expression="[HEART_RATE]" /></Template>
+                    </Font>
+                </Text>
+            </PartText>
+        </Group>
+
+        <!-- 4. 核心大时间：交错双色数字 -->
+        <Group name="MinuteBlock" x="65" y="215" width="185" height="145">
+            <Transform target="angle" value="-10" />
+            <PartText x="0" y="0" width="185" height="145">
+                <Text align="CENTER">
+                    <Font family="SYNC_TO_DEVICE" size="126" weight="BOLD" color="#FFDCD4E8">
+                        <Stroke color="#FF000000" thickness="6" />
+                        <Template>%02d<Parameter expression="[MINUTE]" /></Template>
+                    </Font>
+                </Text>
+            </PartText>
+        </Group>
+
+        <Group name="HourBlock" x="55" y="102" width="175" height="135">
+            <Transform target="angle" value="-10" />
+            <PartText x="0" y="0" width="175" height="135">
+                <Text align="CENTER">
+                    <Font family="SYNC_TO_DEVICE" size="120" weight="BOLD" color="#FFF3EFE6">
+                        <Stroke color="#FF000000" thickness="6" />
+                        <Template>%02d<Parameter expression="[HOUR_0_23]" /></Template>
+                    </Font>
+                </Text>
+            </PartText>
+        </Group>
+
+        <!-- 秒数圆形徽章 -->
+        <Group name="SecondBadge" x="195" y="198" width="56" height="56">
+            <PartDraw x="0" y="0" width="56" height="56">
+                <Ellipse x="0" y="0" width="56" height="56">
+                    <Fill color="#FFF3EFE6" />
+                    <Stroke color="#FF000000" thickness="3" />
+                </Ellipse>
+            </PartDraw>
+            <PartText x="0" y="12" width="56" height="32">
+                <Text align="CENTER">
+                    <Font family="SYNC_TO_DEVICE" size="24" weight="BOLD" color="#FF111111">
+                        <Template>%02d<Parameter expression="[SECOND]" /></Template>
+                    </Font>
+                </Text>
+            </PartText>
+        </Group>
+
+        <!-- 5. 右上：电量圆环 -->
+        <Group name="BatteryWidget" x="182" y="38" width="114" height="114">
+            <PartDraw x="0" y="0" width="114" height="114">
+                <Ellipse x="0" y="0" width="114" height="114">
+                    <Fill color="#FF141414" />
+                    <Stroke color="#FF333333" thickness="2" />
+                </Ellipse>
+            </PartDraw>
+            <PartDraw x="10" y="10" width="94" height="94">
+                <Arc centerX="47" centerY="47" width="94" height="94" startAngle="0" endAngle="360">
+                    <Stroke color="#FF2C2C2C" thickness="8" cap="ROUND" />
+                </Arc>
+                <Arc centerX="47" centerY="47" width="94" height="94" startAngle="0" endAngle="[BATTERY_PERCENT] * 3.6">
+                    <Stroke color="#FFF3EFE6" thickness="8" cap="ROUND" />
+                </Arc>
+            </PartDraw>
+            <PartText x="22" y="40" width="70" height="36">
+                <Text align="CENTER">
+                    <Font family="SYNC_TO_DEVICE" size="26" weight="BOLD" color="#FFF3EFE6">
+                        <Template>%d%%<Parameter expression="[BATTERY_PERCENT]" /></Template>
+                    </Font>
+                </Text>
+            </PartText>
+        </Group>
+
+        <!-- 6. 右中：星期与日期圆环 -->
+        <Group name="DateWheelWidget" x="242" y="142" width="136" height="136">
+            <PartDraw x="0" y="0" width="136" height="136">
+                <Ellipse x="0" y="0" width="136" height="136">
+                    <Fill color="#FF141414" />
+                    <Stroke color="#FF444444" thickness="2" />
+                </Ellipse>
+            </PartDraw>
+            <PartText x="28" y="34" width="80" height="40">
+                <Text align="CENTER">
+                    <Font family="SYNC_TO_DEVICE" size="32" weight="BOLD" color="#FFF3EFE6">
+                        <Template>%02d<Parameter expression="[DAY]" /></Template>
+                    </Font>
+                </Text>
+            </PartText>
+            <PartText x="28" y="74" width="80" height="28">
+                <Text align="CENTER">
+                    <Font family="SYNC_TO_DEVICE" size="20" weight="BOLD" color="#FFDCD4E8">
+                        <Template>%s<Parameter expression="[MONTH_S]" /></Template>
+                    </Font>
+                </Text>
+            </PartText>
+        </Group>
+
+        <!-- 7. 右下：步数圆环 -->
+        <Group name="StepsWidget" x="224" y="268" width="112" height="112">
+            <PartDraw x="0" y="0" width="112" height="112">
+                <Ellipse x="0" y="0" width="112" height="112">
+                    <Fill color="#FF141414" />
+                    <Stroke color="#FFF3EFE6" thickness="3" />
+                </Ellipse>
+            </PartDraw>
+            <PartText x="16" y="40" width="80" height="34">
+                <Text align="CENTER">
+                    <Font family="SYNC_TO_DEVICE" size="24" weight="BOLD" color="#FFF3EFE6">
+                        <Template>%d<Parameter expression="[STEP_COUNT]" /></Template>
+                    </Font>
+                </Text>
+            </PartText>
+        </Group>
+    </Scene>
+</WatchFace>
